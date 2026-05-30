@@ -1,0 +1,36 @@
+<!-- Daily Bell Schedule -->
+<div class="section-card p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8">
+    <h2 class="section-title text-2xl mb-6">Daily Bell Schedule</h2>
+    <div class="overflow-x-auto -mx-1">
+        <table class="w-full border-collapse min-w-[520px]">
+            <thead>
+                <tr class="bg-[#0d2f5b] text-[#f8f4eb]">
+                    <th class="p-3 sm:p-4 text-left">Time</th>
+                    <th class="p-3 sm:p-4 text-left">Zones</th>
+                    <th class="p-3 sm:p-4 text-left">Sound</th>
+                    <th class="p-3 sm:p-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in schedules %}
+                <tr class="border-t border-[#d4c9b0]">
+                    <td class="p-3 sm:p-4 font-mono">{{ s.time }}</td>
+                    <td class="p-3 sm:p-4">{{ s.zones }}</td>
+                    <td class="p-3 sm:p-4">{{ s.audio }}</td>
+                    <td class="whitespace-nowrap">
+                        <a href="/edit-bell/{{ s.time }}" class="text-blue-400 hover:underline mr-3">Edit</a>
+                        <form method="post" action="/delete-time" style="display:inline;">
+                            <input type="hidden" name="time" value="{{ s.time }}">
+                            <button type="submit" class="text-red-500 hover:text-red-700">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="p-8 text-center text-[#6b5f4a]">No scheduled bells yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

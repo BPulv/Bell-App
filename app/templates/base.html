@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bell System • Saint Benedict Center{% endblock %}</title>
+
+    <!-- Tailwind via CDN (for simplicity in this environment) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Georgia&amp;display=swap" rel="stylesheet">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+
+    {% block head %}{% endblock %}
+</head>
+<body class="{{ body_class|default('p-4 sm:p-6 md:p-8') }}">
+    <div class="max-w-7xl mx-auto">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Mobile detection (adds .is-mobile class) -->
+    <script src="/static/js/mobile-detection.js"></script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Bell • Saint Benedict Center{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-8">
+    <div class="section-card p-8 rounded-2xl">
+        <h2 class="section-title text-2xl mb-6">Edit Bell: {{ time }}</h2>
+        <form method="post" action="/edit-bell">
+            <input type="hidden" name="old_time" value="{{ time }}">
+            
+            <div class="mb-6">
+                <label class="block mb-2 text-[#0d2f5b]">New Time</label>
+                <input name="new_time" type="time" value="{{ time }}" class="form-input p-4 rounded-xl w-full">
+            </div>
+            
+            <div class="mb-6">
+                <label class="block mb-2 text-[#0d2f5b]">Zones (Ctrl + Click to multi-select)</label>
+                <select name="zones" multiple class="form-input p-4 rounded-xl w-full h-64">
+                    {% for z in all_zones %}
+                        <option value="{{ z[0] }}" {% if z[0] in current_zones %}selected{% endif %}>
+                            {{ z[0] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="mb-8">
+                <label class="block mb-2 text-[#0d2f5b]">Sound File</label>
+                <select name="audio_file" class="form-input p-4 rounded-xl w-full">
+                    <option value="">Default Bell Tone</option>
+                    {% for f in audio_files %}
+                        <option value="{{ f }}" {% if f == current_audio %}selected{% endif %}>
+                            {{ f }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="flex gap-4">
+                <button type="submit" class="flex-1 btn-primary py-4 rounded-xl font-medium">Save Changes</button>
+                <a href="/" class="flex-1 bg-[#e8e0d0] hover:bg-[#d4c9b0] text-[#1f2a44] py-4 rounded-xl text-center font-medium">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

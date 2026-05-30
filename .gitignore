@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+*.pid
+
+# Project specific
+data/bells.db
+data/*.db-journal
+*.pyc
+
+# Backup files created during development
+app/main.py.broken.*
+app/main.py.corrupted.*
+app/main.py.before-clean-migration
+
+# Audio files (optional - uncomment if you don't want to track sounds)
+# audio/
+
+# Temporary
+tmp/
+temp/

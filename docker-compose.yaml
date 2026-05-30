@@ -1,0 +1,16 @@
+services:
+  bell-app:
+    build: .
+    container_name: bell-system
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    environment:
+      - TZ=America/New_York
+    volumes:
+      - ./app:/app
+      - ./data:/data
+      - ./audio:/audio
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    # No ports section when using host network

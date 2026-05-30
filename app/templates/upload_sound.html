@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Sound • Saint Benedict Center{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto py-8">
+    <div class="section-card p-8 rounded-2xl">
+        <h2 class="section-title text-2xl mb-6">Upload Sound File</h2>
+        <form method="post" action="/upload-sound" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".mp3,.wav,.ogg" class="form-input w-full p-3 rounded-xl mb-6" required>
+            <button type="submit" class="btn-primary w-full py-4 rounded-xl font-medium">Upload</button>
+        </form>
+        
+        <div class="mt-6 pt-6 border-t border-[#d4c9b0]">
+            <h3 class="text-lg mb-3 text-[#0d2f5b]">Uploaded Sounds</h3>
+            <p class="text-xs text-[#6b5f4a] mb-2">Current default: <strong>{{ current_default }}</strong></p>
+            <ul class="text-sm text-[#6b5f4a] space-y-1">
+                {% if audio_files %}
+                    {% for f in audio_files %}
+                        {% set is_default = (f == current_default) %}
+                        <li class="flex items-center justify-between py-1">
+                            • {{ f }}
+                            {% if is_default %}
+                                <span class="ml-2 px-2 py-0.5 text-xs bg-[#0d2f5b] text-[#f8f4eb] rounded">Current Default</span>
+                            {% else %}
+                                <form method="post" action="/set-default-sound" class="inline">
+                                    <input type="hidden" name="file" value="{{ f }}">
+                                    <button type="submit" class="ml-3 text-xs px-2 py-1 bg-[#e8e0d0] hover:bg-[#d4c9b0] rounded">Set as Default</button>
+                                </form>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li>No sounds uploaded yet</li>
+                {% endif %}
+            </ul>
+        </div>
+        
+        <a href="/" class="block text-center mt-6 text-[#0d2f5b] hover:underline">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

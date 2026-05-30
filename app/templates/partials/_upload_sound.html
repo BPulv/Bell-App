@@ -1,0 +1,18 @@
+<!-- Upload New Sound -->
+<div class="section-card p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8">
+    <h2 class="section-title text-2xl mb-4">Upload New Sound</h2>
+    <form method="post" action="/upload-sound" enctype="multipart/form-data" 
+          class="flex flex-col sm:flex-row gap-3 items-end">
+        <div class="flex-1">
+            <input type="file" name="file" accept=".mp3,.wav,.ogg" 
+                   class="form-input w-full p-3 rounded-xl text-sm" required>
+        </div>
+        <button type="submit" class="btn-primary px-8 py-3 rounded-xl font-medium whitespace-nowrap">
+            Upload
+        </button>
+    </form>
+    <div class="mt-2 text-xs text-[#6b5f4a]">
+        After upload, go to <a href="/upload-sound" class="underline hover:text-[#0d2f5b]">Manage Sounds</a> 
+        to preview files and set the default.
+    </div>
+</div>

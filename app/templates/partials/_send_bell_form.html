@@ -1,0 +1,53 @@
+<!-- Send Bell Now -->
+<div class="section-card p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8">
+    <h2 class="section-title text-2xl mb-4">Send Bell Now</h2>
+    
+    <form id="send-bell-form" method="post" action="/send">
+        <input type="hidden" name="profile" id="send_profile" value="legacy">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
+            <select name="zone" class="bg-[#f8f4eb] border border-[#d4c9b0] p-3 rounded-xl text-base" required>
+                {% for zone in zones_list %}
+                    <option value="{{ zone[0] }}">{{ zone[0] }}</option>
+                {% endfor %}
+            </select>
+            
+            <select name="sound_file" id="sound_file_select" class="bg-[#f8f4eb] border border-[#d4c9b0] p-3 rounded-xl text-base">
+                <option value="">Default Bell Tone</option>
+                {% for f in audio_files %}
+                    <option value="{{ f }}">{{ f }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label class="block text-xs text-[#6b5f4a] mb-1">Encoding Profile (for "Play as Transmitted")</label>
+            <select id="encoding_profile" class="bg-[#f8f4eb] border border-[#d4c9b0] p-2 rounded-xl text-sm w-full">
+                {% for key, prof in encoding_profiles.items() %}
+                    <option value="{{ key }}" {% if key == 'legacy' %}selected{% endif %}>
+                        {{ prof.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button id="btn-play-sound" type="button" onclick="togglePlaySound()" 
+                    class="btn-primary py-3 sm:py-3 rounded-xl font-medium text-sm min-h-[52px]">
+                ▶ Play Sound<br><span class="text-[10px] opacity-80">(Original)</span>
+            </button>
+            <button id="btn-play-transmitted" type="button" onclick="togglePlayTransmitted()" 
+                    class="bg-[#5c4033] hover:bg-[#3f2a1f] text-[#f8f4eb] py-3 sm:py-3 rounded-xl font-medium text-sm min-h-[52px]">
+                ▶ Play as Transmitted<br><span class="text-[10px] opacity-80">(simulated on Valcom horn)</span>
+            </button>
+            <button id="btn-send-zone" type="button" onclick="toggleSendToZone()" 
+                    class="btn-danger py-3 sm:py-3 rounded-xl font-medium text-sm min-h-[52px]">
+                Send to Zone
+            </button>
+        </div>
+    </form>
+    
+    <p class="text-xs text-[#6b5f4a] mt-3">
+        Default is G.711 μ-law 8kHz (matches Valcom horns). Use the selector to test other options.
+    </p>
+</div>

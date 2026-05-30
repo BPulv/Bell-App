@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+            {% include 'partials/_header.html' %}
+
+            {% include 'partials/_calendar.html' %}
+
+            {% include 'partials/_add_schedule_form.html' %}
+
+            {% include 'partials/_upload_sound.html' %}
+
+            {% include 'partials/_daily_schedule.html' %}
+
+            {% include 'partials/_zones_table.html' %}
+
+            <!-- Send Bell Now (as partial) -->
+            {% include "partials/_send_bell_form.html" %}
+
+        <!-- External JavaScript files -->
+        <script src="/static/js/calendar.js"></script>
+        <script src="/static/js/audio.js"></script>
+{% endblock %}

@@ -1,0 +1,119 @@
+/* Custom styles for the Bell System (moved from base.html) */
+
+body {
+    background-color: #f8f4eb;
+    color: #1f2a44;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.header-bar {
+    background-color: #0d2f5b;
+    border-bottom: 4px solid #c5a46e;
+}
+
+.section-card {
+    background-color: #ffffff;
+    border: 1px solid #d4c9b0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #0d2f5b;
+    border-bottom: 2px solid #c5a46e;
+    padding-bottom: 0.25rem;
+}
+
+.calendar-day {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+    border: 1px solid #d4c9b0;
+    background-color: #f8f4eb;
+}
+
+.calendar-day:hover {
+    transform: scale(1.05);
+    background-color: #f0e6d3;
+}
+
+.calendar-day.enabled {
+    background-color: #0d2f5b;
+    color: #f8f4eb;
+    border-color: #c5a46e;
+}
+
+.calendar-day.disabled {
+    background-color: #e8e0d0;
+    color: #6b5f4a;
+}
+
+.calendar-day.today {
+    font-size: 1.4em;
+    font-weight: 800;
+    position: relative;
+}
+
+.calendar-day.today::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.9em;
+    height: 1.9em;
+    border: 2.25px solid #c5a46e;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+table {
+    font-family: Georgia, serif;
+}
+
+.btn-primary {
+    background-color: #0d2f5b;
+    color: #f8f4eb;
+}
+
+.btn-primary:hover {
+    background-color: #1a4a7a;
+}
+
+.btn-danger {
+    background-color: #8b1e1e;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #a83232;
+}
+
+/* Mobile overrides (Desktop unchanged) */
+@media (max-width: 768px) {
+    body { padding: 12px !important; }
+    .section-card { padding: 14px !important; margin-bottom: 16px !important; border-radius: 12px; }
+    .section-title { font-size: 1.1rem !important; }
+    #send-bell-form .grid.grid-cols-3,
+    #send-bell-form .grid.grid-cols-1.sm\:grid-cols-3 { grid-template-columns: 1fr !important; gap: 10px !important; }
+    #btn-play-sound,
+    #btn-play-transmitted,
+    #btn-send-zone {
+        min-height: 52px !important;
+        font-size: 0.95rem !important;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+    .section-card table { min-width: 480px; font-size: 0.9rem; }
+    .calendar-day { height: 52px !important; font-size: 0.9rem !important; }
+    .calendar-day.today { font-size: 1.1rem !important; }
+    .header-bar { padding: 14px 12px !important; flex-direction: column !important; text-align: center; }
+    .header-bar img { height: 56px !important; width: 56px !important; margin-right: 0 !important; margin-bottom: 8px; }
+    .form-input, select { font-size: 16px !important; padding: 12px !important; }
+}

@@ -1,0 +1,19 @@
+<!-- Add to Daily Bell Schedule -->
+<div class="section-card p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8">
+    <h2 class="section-title text-2xl mb-4">Add to Daily Bell Schedule</h2>
+    <form method="post" action="/schedule" class="grid grid-cols-1 sm:grid-cols-4 gap-3 sm:gap-4">
+        <input name="time" type="time" class="bg-[#f8f4eb] border border-[#d4c9b0] p-3 rounded-xl" required>
+        <select name="zone" class="bg-[#f8f4eb] border border-[#d4c9b0] p-3 rounded-xl" required>
+            {% for z in zones_list %}
+                <option value="{{ z[0] }}">{{ z[0] }}</option>
+            {% endfor %}
+        </select>
+        <select name="audio_file" class="bg-[#f8f4eb] border border-[#d4c9b0] p-3 rounded-xl">
+            <option value="">Default Bell Tone</option>
+            {% for f in audio_files %}
+                <option value="{{ f }}">{{ f }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn-primary py-3 rounded-xl font-medium">Add Bell</button>
+    </form>
+</div>

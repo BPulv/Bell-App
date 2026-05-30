@@ -1,0 +1,28 @@
+<!-- School Days Calendar -->
+<div class="section-card p-5 sm:p-6 md:p-8 rounded-3xl mb-6 sm:mb-8">
+    <h2 class="section-title text-2xl mb-6 text-center">School Days Calendar — Blue = Bells Enabled</h2>
+    <div class="flex flex-col sm:flex-row justify-center gap-2 sm:gap-4 mb-4">
+        <button onclick="prevMonth()" class="bg-[#0d2f5b] hover:bg-[#1a4a7a] text-[#f8f4eb] px-4 sm:px-6 py-2 rounded-xl text-sm sm:text-base">← Prev</button>
+        <button onclick="nextMonth()" class="bg-[#0d2f5b] hover:bg-[#1a4a7a] text-[#f8f4eb] px-4 sm:px-6 py-2 rounded-xl text-sm sm:text-base">Next →</button>
+    </div>
+    <div id="calendar" 
+         class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"
+         data-enabled-dates='{{ enabled_dates|list|tojson }}'>
+    </div>
+
+    <!-- Current Time + Next Scheduled Bell -->
+    <div class="mt-6 pt-5 border-t border-[#d4c9b0] text-center space-y-3">
+        <div>
+            <div class="text-sm text-[#6b5f4a]">Current Time (Server)</div>
+            <div id="current-time-text" class="text-[#0d2f5b] font-semibold mt-1 text-lg">
+                Loading...
+            </div>
+        </div>
+        <div class="pt-3 border-t border-[#d4c9b0]/50">
+            <div class="text-sm text-[#6b5f4a]">Next Scheduled Bell</div>
+            <div id="next-bell-text" class="text-[#0d2f5b] font-semibold mt-1 text-lg">
+                Loading...
+            </div>
+        </div>
+    </div>
+</div>

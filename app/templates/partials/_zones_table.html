@@ -1,0 +1,29 @@
+<!-- Zones Configuration -->
+<div class="section-card p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8">
+    <h2 class="section-title text-2xl mb-4">Zones Configuration</h2>
+    <div class="overflow-x-auto -mx-1">
+        <table class="w-full mb-6 min-w-[400px]">
+            <thead>
+                <tr class="bg-[#0d2f5b] text-[#f8f4eb]">
+                    <th class="p-3 sm:p-4 text-left">Zone</th>
+                    <th class="p-3 sm:p-4 text-left">IP</th>
+                    <th class="p-3 sm:p-4">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for z in zones_list %}
+                <tr class="border-t border-[#d4c9b0]">
+                    <td class="p-3 sm:p-4">{{ z[0] }}</td>
+                    <td class="p-3 sm:p-4 font-mono">{{ z[1] }}</td>
+                    <td class="p-3 sm:p-4">
+                        <a href="/edit-zone/{{ z[0] }}" class="text-[#0d2f5b] hover:underline">Edit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="flex gap-4">
+        <a href="/add-zone" class="btn-primary px-6 py-3 rounded-xl text-sm font-medium">+ Add New Zone</a>
+    </div>
+</div>
