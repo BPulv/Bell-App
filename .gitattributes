@@ -1,0 +1,26 @@
+# Audio files should always be treated as binary
+audio/* binary
+
+# Images and other binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp3 binary
+*.wav binary
+
+# Text files with consistent line endings
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+Makefile text eol=lf
+
+# Git LFS (optional - uncomment if you want to track large audio files with LFS)
+# audio/*.mp3 filter=lfs diff=lfs merge=lfs -text
+# audio/*.wav filter=lfs diff=lfs merge=lfs -text

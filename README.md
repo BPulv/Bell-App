@@ -1,85 +1,88 @@
 # Bell System
 
-A web-based bell scheduling and control system for IP audio multicast environments (designed for Valcom VIP horns and similar devices).
+A web-based bell scheduling and control application for IP multicast audio environments.
+
+This project was built to drive networked audio devices (such as Valcom VIP-series horns and speakers) using multicast UDP audio streams. It includes scheduling, a web interface for manual triggers, audio upload with preview, and a calendar system for enabling/disabling bells on specific dates.
+
+> **Note:** This is a **reference / example implementation**, not a general-purpose or commercial product.
+
+## What This Project Is
+
+- A practical example of a FastAPI + Jinja2 application that generates real-time multicast audio streams using FFmpeg
+- A working demonstration of G.711 μ-law encoding and simple audio simulation ("Play as Transmitted")
+- A template for organizations that need scheduled + on-demand multicast audio with a web interface
+- Useful for learning how to build lightweight IP paging / bell control systems
+
+## What This Project Is NOT
+
+- A plug-and-play solution for arbitrary environments
+- Officially supported software from any hardware vendor
+- Suitable for use without understanding multicast networking and privileged container requirements
+- A complete replacement for commercial bell/paging systems without additional work
 
 ## Features
 
-- Daily bell schedule management with multi-zone support
-- Real-time "Send Bell Now" with multiple encoding profiles
-- School year / calendar for enabling/disabling days
-- Audio upload and management (with "Play as Transmitted" preview that simulates the sound after horn decoding)
-- Configurable for G.711 μ-law and other encoding profiles
+- Daily and calendar-based bell scheduling across multiple zones
+- "Send Bell Now" with support for multiple encoding profiles
+- Audio file upload + browser preview with horn simulation EQ
+- Responsive web interface (desktop + mobile)
+- SQLite database with automatic schema migrations
+- Docker-first deployment
 
-## Tech Stack
+## Requirements & Assumptions
 
-- Backend: FastAPI (Python)
-- Templates: Jinja2
-- Frontend: Tailwind CSS (via CDN) + vanilla JavaScript
-- Audio: FFmpeg (live transcoding + simulation)
-- Database: SQLite
+This application makes several important assumptions:
 
-## Running the App
+- **Docker + Host Networking**: Designed to run with `network_mode: host` and `privileged: true` so it can send multicast traffic directly.
+- **Multicast Routing**: The host must be able to route multicast traffic to your audio devices.
+- **FFmpeg**: Required for real-time transcoding and audio simulation.
+- **Time Zone**: The container should run in the correct local time zone for scheduling to work reliably.
+- **Audio Devices**: Primarily tested with devices expecting G.711 μ-law at 8 kHz (common on many legacy IP paging systems).
 
-### With Docker (recommended)
+See [docs/deployment.md](docs/deployment.md) for more details.
+
+## Quick Start
+
+### Using Docker (Recommended)
 
 ```bash
 docker compose up --build
 ```
 
-The app will be available at http://localhost
+The interface will be available at http://localhost
 
 ### Without Docker
 
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. Make sure FFmpeg is installed on the system.
-
-3. Run the app:
-   ```bash
-   uvicorn app.main:app --reload --host 0.0.0.0 --port 80
-   ```
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 80
+```
 
 ## Project Structure
 
 ```
 bell-system/
 ├── app/
-│   ├── main.py                 # FastAPI application
+│   ├── main.py
 │   ├── static/
-│   │   ├── css/styles.css      # Custom styles
-│   │   └── js/                 # Frontend JavaScript
-│   │       ├── calendar.js
-│   │       ├── audio.js
-│   │       └── mobile-detection.js
-│   └── templates/              # Jinja2 templates
-│       ├── base.html
-│       ├── index.html
-│       ├── partials/           # Reusable components
-│       └── *.html              # Individual pages
-├── audio/                      # Uploaded bell sounds
-├── data/
-│   └── bells.db                # SQLite database
+│   └── templates/           # Jinja2 templates + partials
+├── audio/                   # Uploaded sound files
+├── data/                    # SQLite database (ignored in git)
 ├── docker-compose.yaml
 ├── Dockerfile
 ├── Makefile
 └── requirements.txt
 ```
 
-## Key Concepts
+## Documentation
 
-- **Zones**: Individual multicast addresses that map to physical speakers/horns.
-- **Encoding Profiles**: The system supports multiple ffmpeg profiles (G.711 μ-law recommended for many legacy IP audio devices).
-- **Calendar**: Enable or disable scheduled bells for specific dates (useful for school calendars, holidays, etc.).
-
-## Development Notes
-
-- Designed to run with host networking + privileged mode when driving real multicast hardware.
-- The "Play as Transmitted" feature applies a simple EQ simulation to approximate how the audio will sound after being decoded by a paging horn.
-- Default zones are placeholders — replace with your actual multicast addresses in the database or code.
+- [Deployment & Networking Notes](docs/deployment.md)
+- [Multicast & Audio Device Considerations](docs/multicast.md)
+- [Security Policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## License
 
-See LICENSE file. All rights reserved. This is a reference / example implementation. No rights are granted for use of the software without explicit permission.
+All rights reserved. See the [LICENSE](LICENSE) file.
+
+This software is provided as a reference implementation. No rights are granted for use, copying, modification, or distribution without explicit permission.
